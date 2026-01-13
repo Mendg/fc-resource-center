@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Circle Resource Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f97316;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header .bh {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: -30px auto 40px;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 20px 25px;
+            border: none;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .quick-link:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Category Grid */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .category-header {
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .category-count {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .category-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .category-card.open .category-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* Category Content */
+        .category-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .category-card.open .category-content {
+            max-height: 1000px;
+        }
+
+        .subcategories {
+            padding: 0 25px 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .subcategory {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .subcategory:last-child {
+            border-bottom: none;
+        }
+
+        .subcategory:hover {
+            padding-left: 10px;
+        }
+
+        .subcategory:hover .subcategory-name {
+            color: var(--primary);
+        }
+
+        .subcategory-icon {
+            font-size: 20px;
+        }
+
+        .subcategory-name {
+            flex: 1;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .subcategory-arrow {
+            color: var(--text-light);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .subcategory:hover .subcategory-arrow {
+            opacity: 1;
+        }
+
+        /* Open in Drive button */
+        .drive-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 25px 25px;
+            padding: 12px 20px;
+            background: #1a73e8;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .drive-btn:hover {
+            background: #1557b0;
+        }
+
+        .drive-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Color schemes for categories */
+        .cat-programs .category-icon { background: #dbeafe; color: #2563eb; }
+        .cat-fundraising .category-icon { background: #dcfce7; color: #16a34a; }
+        .cat-training .category-icon { background: #fef3c7; color: #d97706; }
+        .cat-marketing .category-icon { background: #fce7f3; color: #db2777; }
+        .cat-holiday .category-icon { background: #f3e8ff; color: #9333ea; }
+        .cat-operations .category-icon { background: #e0e7ff; color: #4f46e5; }
+        .cat-games .category-icon { background: #ccfbf1; color: #0d9488; }
+        .cat-team .category-icon { background: #ffedd5; color: #ea580c; }
+
+        /* Section Title */
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 50px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge.new {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="bh">B"H</div>
+            <h1>Friendship Circle Resource Center</h1>
+            <p>Everything you need to run successful Friendship Circle programs – all in one place.</p>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search resources..." oninput="filterResources()">
+            <button class="search-btn">🔍</button>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <a href="#programs" class="quick-link">📋 Programs</a>
+            <a href="#fundraising" class="quick-link">💰 Fundraising</a>
+            <a href="#training" class="quick-link">📚 Training</a>
+            <a href="#marketing" class="quick-link">🎨 Marketing</a>
+            <a href="#holiday" class="quick-link">🕎 Holiday</a>
+            <a href="#operations" class="quick-link">⚙️ Operations</a>
+            <a href="#team-friendship" class="quick-link">🏃 Team Friendship</a>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="categories" id="categoriesGrid">
+
+            <!-- Programs -->
+            <div class="category-card cat-programs" id="programs" data-category="programs">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">📋</div>
+                    <div class="category-info">
+                        <div class="category-title">Programs</div>
+                        <div class="category-count">13 program resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Sunday Circle">
+                            <span class="subcategory-icon">☀️</span>
+                            <span class="subcategory-name">Sunday Circle</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Friends @ Home">
+                            <span class="subcategory-icon">🏠</span>
+                            <span class="subcategory-name">Friends @ Home</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Clubs">
+                            <span class="subcategory-icon">🎯</span>
+                            <span class="subcategory-name">Clubs</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Camp">
+                            <span class="subcategory-icon">🏕️</span>
+                            <span class="subcategory-name">Camp</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Hebrew School">
+                            <span class="subcategory-icon">📖</span>
+                            <span class="subcategory-name">Hebrew School</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Bar-Bat Mitzvah Program">
+                            <span class="subcategory-icon">🎉</span>
+                            <span class="subcategory-name">Bar-Bat Mitzvah Program</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="ShabbaTTogether">
+                            <span class="subcategory-icon">🕯️</span>
+                            <span class="subcategory-name">ShabbaTTogether</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Friendship Circle Online">
+                            <span class="subcategory-icon">💻</span>
+                            <span class="subcategory-name">Friendship Circle Online</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="MVP">
+                            <span class="subcategory-icon">⭐</span>
+                            <span class="subcategory-name">MVP</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Friendship Bakery">
+                            <span class="subcategory-icon">🧁</span>
+                            <span class="subcategory-name">Friendship Bakery</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Birthright Israel">
+                            <span class="subcategory-icon">✈️</span>
+                            <span class="subcategory-name">Birthright Israel</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Leadership">
+                            <span class="subcategory-icon">🏆</span>
+                            <span class="subcategory-name">Leadership</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Toy Drive">
+                            <span class="subcategory-icon">🧸</span>
+                            <span class="subcategory-name">Toy Drive</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Programs in Google Drive
+                    </a>
+                </div>
+            </div>
+
+            <!-- Fundraising -->
+            <div class="category-card cat-fundraising" id="fundraising" data-category="fundraising">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">💰</div>
+                    <div class="category-info">
+                        <div class="category-title">Fundraising</div>
+                        <div class="category-count">5 resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="General Resources">
+                            <span class="subcategory-icon">📁</span>
+                            <span class="subcategory-name">General Resources</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Daily Giving">
+                            <span class="subcategory-icon">📅</span>
+                            <span class="subcategory-name">Daily Giving</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Day of Friendship">
+                            <span class="subcategory-icon">🤝</span>
+                            <span class="subcategory-name">Day of Friendship</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Direct Mail">
+                            <span class="subcategory-icon">✉️</span>
+                            <span class="subcategory-name">Direct Mail</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Walk 4 Friendship">
+                            <span class="subcategory-icon">🚶</span>
+                            <span class="subcategory-name">Walk 4 Friendship</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Fundraising in Google Drive
+                    </a>
+                </div>
+            </div>
+
+            <!-- Training -->
+            <div class="category-card cat-training" id="training" data-category="training">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">📚</div>
+                    <div class="category-info">
+                        <div class="category-title">Training & Development</div>
+                        <div class="category-count">8 resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Handbooks">
+                            <span class="subcategory-icon">📕</span>
+                            <span class="subcategory-name">Handbooks</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Workshops">
+                            <span class="subcategory-icon">🎓</span>
+                            <span class="subcategory-name">Workshops</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Orientation">
+                            <span class="subcategory-icon">👋</span>
+                            <span class="subcategory-name">Orientation</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Kinus Materials">
+                            <span class="subcategory-icon">🎤</span>
+                            <span class="subcategory-name">Kinus Materials</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Speeches & Talks">
+                            <span class="subcategory-icon">🗣️</span>
+                            <span class="subcategory-name">Speeches & Talks</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Shluchim Recordings">
+                            <span class="subcategory-icon">🎥</span>
+                            <span class="subcategory-name">Shluchim Recordings</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Surveys">
+                            <span class="subcategory-icon">📊</span>
+                            <span class="subcategory-name">Surveys</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Training in Google Drive
+                    </a>
+                </div>
+            </div>
+
+            <!-- Marketing -->
+            <div class="category-card cat-marketing" id="marketing" data-category="marketing">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">🎨</div>
+                    <div class="category-info">
+                        <div class="category-title">Marketing & Branding</div>
+                        <div class="category-count">4 resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Logos">
+                            <span class="subcategory-icon">🏷️</span>
+                            <span class="subcategory-name">Logos</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Design Files & Templates">
+                            <span class="subcategory-icon">✏️</span>
+                            <span class="subcategory-name">Design Files & Templates</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Videos & Media">
+                            <span class="subcategory-icon">🎬</span>
+                            <span class="subcategory-name">Videos & Media</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Marketing in Google Drive
+                    </a>
+                </div>
+            </div>
+
+            <!-- Holiday Resources -->
+            <div class="category-card cat-holiday" id="holiday" data-category="holiday">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">🕎</div>
+                    <div class="category-info">
+                        <div class="category-title">Holiday Resources</div>
+                        <div class="category-count">5 resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Chanukah">
+                            <span class="subcategory-icon">🕯️</span>
+                            <span class="subcategory-name">Chanukah</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Purim">
+                            <span class="subcategory-icon">🎭</span>
+                            <span class="subcategory-name">Purim</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="11 Nissan">
+                            <span class="subcategory-icon">🎂</span>
+                            <span class="subcategory-name">11 Nissan</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="3 Tammuz">
+                            <span class="subcategory-icon">📅</span>
+                            <span class="subcategory-name">3 Tammuz</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="JDAIM">
+                            <span class="subcategory-icon">💙</span>
+                            <span class="subcategory-name">JDAIM (Jewish Disability Awareness)</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Holiday Resources in Google Drive
+                    </a>
+                </div>
+            </div>
+
+            <!-- Operations -->
+            <div class="category-card cat-operations" id="operations" data-category="operations">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">⚙️</div>
+                    <div class="category-info">
+                        <div class="category-title">Operations</div>
+                        <div class="category-count">4 resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Policies">
+                            <span class="subcategory-icon">📜</span>
+                            <span class="subcategory-name">Policies</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Legal Files">
+                            <span class="subcategory-icon">⚖️</span>
+                            <span class="subcategory-name">Legal Files</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Staff & Hiring">
+                            <span class="subcategory-icon">👥</span>
+                            <span class="subcategory-name">Staff & Hiring</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="New Chapter Startup">
+                            <span class="subcategory-icon">🚀</span>
+                            <span class="subcategory-name">New Chapter Startup</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Operations in Google Drive
+                    </a>
+                </div>
+            </div>
+
+            <!-- Games & Activities -->
+            <div class="category-card cat-games" data-category="games">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">🎮</div>
+                    <div class="category-info">
+                        <div class="category-title">Games & Activities</div>
+                        <div class="category-count">Activity ideas & resources</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Activity Ideas">
+                            <span class="subcategory-icon">💡</span>
+                            <span class="subcategory-name">Activity Ideas</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="subcategory" data-name="Volunteer Resources">
+                            <span class="subcategory-icon">🙋</span>
+                            <span class="subcategory-name">Volunteer Resources</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1uN-cDfogc25T-MK2KLwqXQ4Fud0ir9ca?usp=share_link" target="_blank" class="drive-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.71 3.5L1.15 15l4.58 7.5h13.54l4.58-7.5L17.29 3.5H7.71zm-.33 1.5h2.24l-5.1 8.35L6.47 17H3.1l4.28-7 .02-5zm1.67 10.5L12 9.75l2.95 5.75H9.05zm8.57 0h-3.37l-2.95-5.75 2.95-4.75h3.37l4.28 7-4.28 2.5z"/></svg>
+                        Open Games in Google Drive
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Team Friendship Section -->
+        <h2 class="section-title" id="team-friendship">🏃 Team Friendship</h2>
+
+        <div class="categories">
+            <div class="category-card cat-team" data-category="team">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">🏃</div>
+                    <div class="category-info">
+                        <div class="category-title">Fundraising Resources for Runners</div>
+                        <div class="category-count">Templates, guides & graphics</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="#" class="subcategory" data-name="Email Templates">
+                            <span class="subcategory-icon">✉️</span>
+                            <span class="subcategory-name">Email Templates</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Social Media Posts">
+                            <span class="subcategory-icon">📱</span>
+                            <span class="subcategory-name">Social Media Posts</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Fundraising Page Copy">
+                            <span class="subcategory-icon">📝</span>
+                            <span class="subcategory-name">Fundraising Page Copy</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Letter Templates">
+                            <span class="subcategory-icon">💌</span>
+                            <span class="subcategory-name">Letter Templates</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Guides & Tips">
+                            <span class="subcategory-icon">📚</span>
+                            <span class="subcategory-name">Guides & Tips</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Graphics">
+                            <span class="subcategory-icon">🎨</span>
+                            <span class="subcategory-name">Graphics & Templates</span>
+                            <span class="badge new">NEW</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card cat-team" data-category="campaigns">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <div class="category-icon">🎯</div>
+                    <div class="category-info">
+                        <div class="category-title">Campaign Tools</div>
+                        <div class="category-count">Ready-to-use campaigns</div>
+                    </div>
+                    <div class="category-toggle">▼</div>
+                </div>
+                <div class="category-content">
+                    <div class="subcategories">
+                        <a href="#" class="subcategory" data-name="Sponsor a Mile">
+                            <span class="subcategory-icon">📍</span>
+                            <span class="subcategory-name">Sponsor a Mile Campaign</span>
+                            <span class="badge new">NEW</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Mile Tracker">
+                            <span class="subcategory-icon">📊</span>
+                            <span class="subcategory-name">Interactive Mile Tracker</span>
+                            <span class="badge new">NEW</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                        <a href="#" class="subcategory" data-name="Story Templates">
+                            <span class="subcategory-icon">📸</span>
+                            <span class="subcategory-name">Instagram Story Templates</span>
+                            <span class="badge new">NEW</span>
+                            <span class="subcategory-arrow">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+            <div class="empty-state-icon">🔍</div>
+            <h3>No results found</h3>
+            <p>Try a different search term</p>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Friendship Circle Resource Center<br>
+        <a href="https://friendshipcircle.com">friendshipcircle.com</a></p>
+    </footer>
+
+    <script>
+        function toggleCategory(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+        }
+
+        function filterResources() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.category-card');
+            const emptyState = document.getElementById('emptyState');
+            let hasResults = false;
+
+            cards.forEach(card => {
+                const subcategories = card.querySelectorAll('.subcategory');
+                let categoryMatch = false;
+
+                subcategories.forEach(sub => {
+                    const name = sub.dataset.name.toLowerCase();
+                    if (name.includes(searchTerm) || searchTerm === '') {
+                        sub.classList.remove('hidden');
+                        categoryMatch = true;
+                    } else {
+                        sub.classList.add('hidden');
+                    }
+                });
+
+                if (categoryMatch || card.querySelector('.category-title').textContent.toLowerCase().includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                    hasResults = true;
+                    if (searchTerm !== '') {
+                        card.classList.add('open');
+                    }
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            emptyState.classList.toggle('hidden', hasResults);
+        }
+    </script>
+</body>
+</html>
